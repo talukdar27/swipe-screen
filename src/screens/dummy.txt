@@ -1,0 +1,63 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.clients (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  name text,
+  email text UNIQUE,
+  company_name text,
+  company_website text,
+  verified boolean DEFAULT false,
+  profileimage text,
+  industry text,
+  location text,
+  rating numeric,
+  whyworkforus text,
+  reviewscount integer,
+  created_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT clients_pkey PRIMARY KEY (id)
+);
+CREATE TABLE public.projects (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  clientid uuid,
+  title text NOT NULL,
+  description text,
+  topics ARRAY DEFAULT '{}'::text[],
+  price numeric,
+  duration text,
+  perks ARRAY DEFAULT '{}'::text[],
+  deliverables ARRAY DEFAULT '{}'::text[],
+  applicants integer DEFAULT 0,
+  status text DEFAULT 'open'::text,
+  date_posted timestamp with time zone DEFAULT now(),
+  created_at timestamp with time zone DEFAULT now(),
+  CONSTRAINT projects_pkey PRIMARY KEY (id),
+  CONSTRAINT projects_clientid_fkey FOREIGN KEY (clientid) REFERENCES public.clients(id)
+);
+CREATE TABLE public.vettingapplications (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  category text,
+  name text,
+  email text NOT NULL UNIQUE,
+  college text,
+  dob date,
+  cgpa numeric,
+  year text,
+  linkedin text,
+  github text,
+  location text,
+  awards text,
+  skills ARRAY NOT NULL,
+  resume text,
+  transcript text,
+  studentId text,
+  isComplete boolean DEFAULT false,
+  createdAt timestamp with time zone DEFAULT now(),
+  status text DEFAULT 'not_complete'::text,
+  currentStage numeric DEFAULT '1'::numeric,
+  selectedProjectSanityId text,
+  videoLink text,
+  otherLinks text,
+  projectDeadline timestamp with time zone,
+  CONSTRAINT vettingapplications_pkey PRIMARY KEY (id)
+);

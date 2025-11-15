@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "hustlr-app",
+    "slug": "hustlr-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./src/assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./src/assets/favicon.png"
+    },
+    "extra": {
+      "supabaseUrl": "https://wtefvjpcwoanxanfcoxo.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0ZWZ2anBjd29hbnhhbmZjb3hvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTA3ODQ3MTcsImV4cCI6MjA2NjM2MDcxN30.5k3mCJ5dQSjlJRS8GFO0Tdo8yBZfYOsXQJXNIH_6IUM"
+    }
+  }
+}
